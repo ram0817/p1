@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelNepal – Explore, Travel, Discover</title>
+<meta name="claude:search" content="TravelNepal is a bus booking and travel website for Nepal. Passengers pick a role on the login page, sign in, then search buses between Kathmandu, Pokhara, Chitwan, Lumbini, Nagarkot and Janakpur, choose seats and confirm bookings. Warm brown and cream design with illustrated Himalayan peaks, pagodas and a tourist bus. Similar to a travel booking landing page.">
+<style>
+:root{--cb:#8B5A2B;--db:#603813;--lb:#C49A6C;--cream:#F8F1E7;--glass:rgba(255,255,255,.75);--gold:#D6AD70;--tx:#302218;--card:#fffaf2;--ln:#e6d5bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#241a12;--glass:rgba(48,34,24,.8);--tx:#f6ead8;--card:#33261b;--ln:#5a4330}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:"Poppins","Segoe UI",system-ui,sans-serif;background:var(--cream);color:var(--tx);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.hide{display:none!important}
+svg.art{position:absolute;inset:0;width:100%;height:100%}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--db);line-height:1}
+.logo b{font-size:1.7rem;font-weight:600}.logo b i{font-style:normal;color:var(--cb)}.logo small{display:block;font-size:.62rem;font-weight:500;color:var(--tx);margin-top:3px}
+.btn{background:linear-gradient(var(--cb),var(--db));color:#fff;border:0;border-radius:30px;padding:12px 24px;font-weight:600;transition:.2s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+/* LOGIN */
+#login{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#login .bg{position:absolute;inset:0;background:#f3c9a0}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw}
+.top nav a{margin-left:18px;color:var(--tx);text-decoration:none;font-weight:500;padding-left:18px;border-left:1px solid #0003}.top nav a:first-child{border:0}
+#login .top{color:#302218}
+.lmain{position:relative;z-index:2;flex:1;display:flex;justify-content:center;align-items:center;padding:10px 4vw 30px;margin-left:12vw}
+.lcard{width:min(440px,100%);background:rgba(255,248,238,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:28px;padding:32px 30px;box-shadow:0 20px 50px #603813aa;color:#302218}
+.lcard h1{margin:0;font-size:1.55rem;text-align:center}.lcard h1 i{font-style:normal;color:var(--cb)}.lcard p.s{text-align:center;margin:6px 0 20px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.role{background:#fff8;border:1px solid #c49a6c66;border-radius:14px;padding:14px 4px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;color:#302218;transition:.2s}
+.role svg{width:30px;height:30px}.role.on{background:var(--cb);color:#fff;box-shadow:0 6px 14px #603813aa}
+.fld{display:flex;align-items:center;gap:10px;background:#fffc;border:1px solid #c49a6c55;border-radius:12px;padding:0 14px;margin-bottom:12px;height:48px}
+.fld input{flex:1;border:0;background:none;outline:0;min-width:0;color:#302218}.fld:focus-within{border-color:var(--cb);box-shadow:0 0 0 3px #c49a6c55}
+.fld svg{width:20px;height:20px;flex:none;stroke:#603813;fill:none;stroke-width:2}.fld button{background:none;border:0;padding:0;display:flex}
+.err{color:#a3321f;font-size:.85rem;min-height:1.2em;margin:0 0 8px}
+.lcard .btn{width:100%;height:48px}
+.row{display:flex;justify-content:space-between;font-size:.85rem;margin:-2px 0 12px}.row a{color:var(--db);cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600;font-size:.85rem}.or:before,.or:after{content:"";flex:1;height:1px;background:#8B5A2B66}
+.ghost{width:100%;height:46px;border-radius:30px;background:#fff6;border:1px solid var(--cb);color:#302218;font-weight:600}
+.band{position:relative;z-index:2;background:linear-gradient(var(--cb),var(--db));color:#fff;padding:26px 5vw 12px;border-radius:50% 50% 0 0/22px 22px 0 0}
+.band .f{display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;font-size:.9rem}.band .f span{display:flex;align-items:center;gap:10px}.band svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.7}
+.band p{text-align:center;font-size:.78rem;margin:14px 0 0}
+/* HOME */
+#home{max-width:1240px;margin:0 auto;padding:14px 14px 0}
+.nav{position:sticky;top:8px;z-index:20;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 22px #603813222}
+.nav .links{display:flex;gap:2px;align-items:center}.nav .links a{padding:8px 13px;border-radius:20px;font-size:.84rem;text-decoration:none;color:var(--tx);font-weight:500}.nav .links a.on,.nav .links a:hover{background:var(--cb);color:#fff}
+.nav .rt{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:500}
+.av{width:34px;height:34px;border-radius:50%;background:var(--lb);color:#fff;display:grid;place-items:center;font-weight:700}
+.ic{background:none;border:0;position:relative;display:flex}.ic svg{width:22px;height:22px;stroke:var(--db);fill:none;stroke-width:2}.ic em{position:absolute;top:-3px;right:-3px;background:#c0392b;color:#fff;border-radius:50%;font-size:.6rem;width:14px;height:14px;display:grid;place-items:center;font-style:normal}
+.lo{background:none;border:1px solid var(--cb);color:var(--db);border-radius:20px;padding:5px 12px;font-size:.8rem}
+.burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--db)}
+.hero{position:relative;min-height:470px;border-radius:26px;overflow:hidden;margin-top:12px;background:#f1d3b0;padding:70px 5% 0}
+.hero h1{position:relative;font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.08;margin:0 0 14px;color:#302218;max-width:560px}.hero h1 i{font-style:normal;color:var(--cb)}
+.hero p{position:relative;font-size:1.1rem;margin:0 0 22px;font-weight:500;color:#302218}.hero .btn{position:relative;font-size:1rem}
+.book{position:relative;z-index:3;margin:-86px 14px 0;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;padding:34px 22px 22px;box-shadow:0 14px 40px #603813333}
+.book .tab{position:absolute;top:-26px;left:20px;background:var(--glass);padding:12px 22px;border-radius:20px 20px 0 0;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--tx)}
+.book .tab svg,.sv svg{width:22px;height:22px;stroke:var(--db);fill:none;stroke-width:2}
+.bf{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end}
+.bf label{font-size:.78rem;font-weight:500;display:block}.bf .in{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ln);padding:6px 0}.bf .in svg{width:20px;height:20px;stroke:var(--cb);fill:none;stroke-width:2;flex:none}
+.bf select,.bf input{border:0;background:none;width:100%;font-weight:500;outline:0}.bf select option{color:#302218}
+.sec{text-align:center;font-size:1.3rem;font-weight:600;margin:34px 0 16px;display:flex;align-items:center;justify-content:center;gap:16px}.sec:before,.sec:after{content:"";width:50px;height:1px;background:var(--tx)}
+.dest{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.d{position:relative;aspect-ratio:1/1.15;border-radius:14px;overflow:hidden;border:0;padding:0;box-shadow:0 5px 14px #603813444;transition:.25s;background:#ccc}.d:hover,.d.on{transform:translateY(-4px);box-shadow:0 10px 22px #603813777}.d.on{outline:3px solid var(--gold)}
+.d span{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 8px;color:#fff;font-weight:600;font-size:.88rem;background:linear-gradient(transparent,#2a170899);display:flex;gap:4px;justify-content:center;align-items:center}.d span svg{width:15px;height:15px;fill:#e67e22}
+.svs{background:linear-gradient(var(--card),var(--ln));border-radius:24px;padding:18px;margin-top:34px}.svs h3{text-align:center;margin:0 0 14px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sv{background:var(--card);border-radius:14px;padding:16px 8px;text-align:center;font-size:.88rem;box-shadow:0 2px 6px #603813222}.sv svg{width:34px;height:34px;display:block;margin:0 auto 8px;background:var(--ln);border-radius:50%;padding:7px}
+footer{background:linear-gradient(var(--cb),var(--db));color:#fff;border-radius:50px 50px 26px 26px/24px 24px 26px 26px;margin-top:-20px;padding:44px 6% 14px;position:relative}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:24px;font-size:.84rem}.fg h4{margin:0 0 8px}.fg a{display:block;color:#fff;text-decoration:none;margin:4px 0;opacity:.92}.fg .logo,.fg .logo b i{color:#fff}.fg .logo small{color:#fff}
+.soc{display:flex;gap:12px}.soc a{width:32px;height:32px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-weight:700}
+footer p{text-align:center;font-size:.76rem;margin:18px 0 0;border-top:1px solid #fff3;padding-top:10px}
+/* results / panels */
+.panel{background:var(--card);border-radius:20px;padding:20px;margin-top:26px;box-shadow:0 6px 20px #603813222}.panel h3{margin:0 0 12px}
+.bus{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:10px}.bus small{opacity:.75}.bus .pr{font-weight:700;font-size:1.15rem;color:var(--cb)}
+.mod{position:fixed;inset:0;background:#000a;z-index:50;display:grid;place-items:center;padding:16px}.mb{background:var(--card);border-radius:20px;padding:22px;width:min(440px,100%);max-height:92vh;overflow:auto}
+.seats{display:grid;grid-template-columns:repeat(4,44px) 20px repeat(1,44px);gap:8px;justify-content:center;margin:14px 0}
+.st{height:40px;border-radius:8px 8px 4px 4px;border:1px solid var(--cb);background:var(--cream);font-size:.78rem}.st.x{background:#bbb;border-color:#bbb;cursor:not-allowed;color:#666}.st.s{background:var(--cb);color:#fff}
+.mb input.t{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;margin:4px 0 8px;background:var(--cream)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--db);color:#fff;padding:12px 22px;border-radius:30px;z-index:60;box-shadow:0 8px 20px #0006;max-width:90vw}
+.pw{max-width:1000px;margin:0 auto;padding:18px 14px 40px}.top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.pg{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}.pc{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 8px 26px #603813222}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tb{padding:12px;border-radius:14px;border:1px solid var(--ln);background:var(--cream);font-weight:600}.tb.on{background:var(--cb);color:#fff;border-color:var(--cb)}.pf-in{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--cream);margin:4px 0 12px}.pf-in:focus{outline:2px solid var(--lb)}.apps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.apps button{border:1px solid var(--ln);background:var(--cream);border-radius:20px;padding:7px 14px;font-size:.84rem}.ln{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:.92rem}.ln.t{border-top:1px dashed var(--ln);padding-top:12px;font-weight:700;font-size:1.1rem}.tk{border:2px dashed var(--lb);border-radius:18px;padding:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pc label{font-size:.8rem;font-weight:500}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pc .btn:disabled{opacity:.7;cursor:wait}@media(max-width:760px){.pg{grid-template-columns:1fr}}
+@media(max-width:960px){.dest{grid-template-columns:repeat(3,1fr)}.bf{grid-template-columns:1fr 1fr}.bf .btn{grid-column:1/-1}.fg{grid-template-columns:1fr 1fr}.lmain{margin-left:0}}
+@media(max-width:860px){.burger{display:block}.nav .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-radius:16px;margin-top:6px;padding:10px;flex-direction:column;box-shadow:0 10px 24px #0003}.nav .links.open{display:flex}.nav .nm{display:none}}
+@media(max-width:560px){.sg{grid-template-columns:1fr 1fr}.top nav a{margin-left:8px;padding-left:8px}.logo b{font-size:1.3rem}.bf{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.hero{padding-top:44px}.lcard{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<!-- LOGIN PAGE -->
+<section id="login" class="hide">
+ <div class="bg" id="lbg"></div>
+ <div class="top"><div class="logo" id="lg1"></div><nav><a href="#login">Home</a><a href="#about" data-t="TravelNepal connects travellers to every corner of Nepal.">About</a><a href="#contact" data-t="Write to info@travelnepal.com or call +977-1-1234567.">Contact</a></nav></div>
+ <div class="lmain"><form class="lcard" id="lf" novalidate>
+  <h1>Welcome to Travel<i>Nepal</i></h1><p class="s" id="sub">Please login to continue</p>
+  <div class="roles" id="roles"></div>
+  <div class="fld hide" id="nmw"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="nm" placeholder="Full name" autocomplete="name"></div>
+  <div class="fld"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="em" placeholder="Email address" autocomplete="username"></div>
+  <div class="fld"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button type="button" id="eye" aria-label="Show or hide password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div class="row"><span></span><a id="fp">Forgot password?</a></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" id="go">Login →</button>
+  <div class="or">OR</div>
+  <button type="button" class="ghost" id="reg">New user? Register here</button>
+ </form></div>
+ <div class="band"><div class="f">
+  <span><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8 12l3 3 5-6"/></svg>Safe &amp; Secure<br>Bookings</span>
+  <span><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>24/7 Customer<br>Support</span>
+  <span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg>Wide Range<br>of Buses</span></div>
+  <p>© 2026 TravelNepal. All rights reserved.</p></div>
+</section>
+<!-- PASSENGER HOME -->
+<main id="home" class="hide">
+ <header class="nav"><div class="logo" id="lg2"></div>
+  <nav class="links" id="lk"><a href="#home" class="on">Home</a><a href="#book">Book Journey</a><a href="#bookings">My Bookings</a><a href="#track">Track Bus</a><a href="#about" data-t="TravelNepal connects travellers to every corner of Nepal.">About</a><a href="#contact" data-t="Write to info@travelnepal.com or call +977-1-1234567.">Contact</a></nav>
+  <div class="rt"><button class="ic" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg><em>2</em></button><span class="av" id="av"></span><span class="nm" id="hi"></span><button class="lo" id="out">Logout</button><button class="burger" id="bg" aria-label="Menu">☰</button></div></header>
+ <section class="hero" id="hb"><h1>Travel Smart,<br>Travel <i>Nepal</i></h1><p>Discover the beauty of Nepal with us!</p><button class="btn" id="cta">Book Your Journey →</button></section>
+ <form class="book" id="book"><div class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/></svg>Book a Journey</div>
+  <div class="bf">
+   <div><label>From</label><div class="in"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="from"></select></div></div>
+   <div><label>To</label><div class="in"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="to"></select></div></div>
+   <div><label>Journey Date</label><div class="in"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="dt"></div></div>
+   <div><label>Passengers</label><div class="in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><select id="pn"></select></div></div>
+   <button class="btn">Search Buses →</button></div></form>
+ <div id="results"></div><div id="mybk"></div>
+ <h2 class="sec">Popular Destinations</h2><div class="dest" id="dest"></div>
+ <section class="svs"><h3>★ Your Travel Services</h3><div class="sg" id="sg"></div></section>
+ <footer style="margin-top:30px"><div class="fg"><div><div class="logo" id="lg3"></div></div>
+  <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#bookings">My Bookings</a><a href="#contact" data-t="Write to info@travelnepal.com or call +977-1-1234567.">Contact</a></div>
+  <div><h4>Contact Us</h4><a>☎ +977-1-1234567</a><a>✉ info@travelnepal.com</a></div>
+  <div><h4>Follow Us</h4><div class="soc"><a>f</a><a>▶</a><a>◎</a><a>in</a></div></div></div>
+  <p>© 2026 TravelNepal. All rights reserved.</p></footer>
+</main>
+<section id="pay" class="hide"></section>
+<script>
+const $=s=>document.querySelector(s),CITY=["Kathmandu","Pokhara","Chitwan","Lumbini","Nagarkot","Janakpur"];
+let user=null,role="passenger",reg=false,bookings=[],mem={};
+const ST={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+/* ---------- illustrated art (inline SVG, no external images) ---------- */
+const mtn=(x,y,w,h,c="#8e9bb8")=>`<path d="M${x-w} ${y+h}L${x-w*.1} ${y}L${x+w*.15} ${y+h*.25}L${x+w*.5} ${y-h*.3}L${x+w*1.2} ${y+h}Z" fill="${c}"/><path d="M${x+w*.5} ${y-h*.3}l-${w*.22} ${h*.45}l${w*.1} -${h*.08}l${w*.1} ${h*.12}l${w*.1} -${h*.1}z" fill="#fff"/><path d="M${x-w*.1} ${y}l-${w*.18} ${h*.38}l${w*.12} -${h*.06}l${w*.1} ${h*.1}l${w*.1} -${h*.1}z" fill="#f4f6fb"/>`;
+const pag=(x,y,s,n=4,c="#8a4a1f")=>{let o=`<rect x="${x-14*s}" y="${y-n*24*s}" width="${28*s}" height="${n*24*s}" fill="#5a2f12"/>`;for(let i=0;i<n;i++){const w=(52-i*7)*s,yy=y-i*24*s;o+=`<path d="M${x-w} ${yy}Q${x} ${yy-8*s} ${x+w} ${yy}L${x+w*.7} ${yy-14*s}L${x-w*.7} ${yy-14*s}Z" fill="${c}"/><rect x="${x-w*.55}" y="${yy-12*s}" width="${w*1.1}" height="${4*s}" fill="#d6ad70"/>`}return o+`<path d="M${x} ${y-n*24*s-14*s}v-${22*s}" stroke="#d6ad70" stroke-width="${3*s}"/>`};
+const stupa=(x,y,s)=>`<rect x="${x-60*s}" y="${y-14*s}" width="${120*s}" height="${14*s}" fill="#e9dfd0"/><path d="M${x-48*s} ${y-14*s}a${48*s} ${44*s} 0 0196 0z" fill="#fff"/><rect x="${x-10*s}" y="${y-76*s}" width="${20*s}" height="${18*s}" fill="#d6ad70"/><path d="M${x} ${y-110*s}l${8*s} ${34*s}h-${16*s}z" fill="#d6ad70"/>`;
+const tree=(x,y,s,c="#4d7a3a")=>`<rect x="${x-3*s}" y="${y-20*s}" width="${6*s}" height="${20*s}" fill="#5a3b1d"/><circle cx="${x}" cy="${y-34*s}" r="${20*s}" fill="${c}"/><circle cx="${x-12*s}" cy="${y-24*s}" r="${14*s}" fill="#3f6a2f"/>`;
+const hills=(y,c)=>`<path d="M0 ${y}Q150 ${y-50} 300 ${y-10}T600 ${y-20}T800 ${y-5}V400H0Z" fill="${c}"/>`;
+const bus=(x,y,s)=>{let w="";for(let i=0;i<7;i++)w+=`<rect x="${x+24*s+i*40*s}" y="${y+14*s}" width="${32*s}" height="${34*s}" rx="${5*s}" fill="#2b3a4a"/>`;return `<ellipse cx="${x+160*s}" cy="${y+112*s}" rx="${170*s}" ry="${8*s}" fill="#0004"/><rect x="${x}" y="${y}" width="${320*s}" height="${100*s}" rx="${20*s}" fill="#e8c9a0"/><rect x="${x}" y="${y+60*s}" width="${320*s}" height="${40*s}" rx="${10*s}" fill="#c9985f"/>${w}<rect x="${x+270*s}" y="${y+12*s}" width="${46*s}" height="${44*s}" rx="${6*s}" fill="#1f2d3b"/><text x="${x+80*s}" y="${y+84*s}" font-size="${17*s}" font-weight="700" fill="#603813" font-family="Segoe UI,sans-serif">TravelNepal</text><circle cx="${x+70*s}" cy="${y+100*s}" r="${17*s}" fill="#222"/><circle cx="${x+70*s}" cy="${y+100*s}" r="${7*s}" fill="#aaa"/><circle cx="${x+248*s}" cy="${y+100*s}" r="${17*s}" fill="#222"/><circle cx="${x+248*s}" cy="${y+100*s}" r="${7*s}" fill="#aaa"/><circle cx="${x+312*s}" cy="${y+78*s}" r="${6*s}" fill="#ffe9a8"/>`};
+const rhino=(x,y,s)=>`<ellipse cx="${x}" cy="${y}" rx="${60*s}" ry="${38*s}" fill="#7b7468"/><path d="M${x+40*s} ${y-20*s}l${50*s} ${6*s}l${20*s} ${34*s}l-${40*s} ${18*s}z" fill="#8a8377"/><path d="M${x+100*s} ${y+4*s}l${14*s} -${40*s}l${-4*s} ${42*s}z" fill="#d9d2c0"/><circle cx="${x+78*s}" cy="${y-8*s}" r="${3*s}" fill="#222"/><path d="M${x+52*s} ${y-22*s}l${10*s} -${22*s}l${8*s} ${22*s}z" fill="#6a645a"/><rect x="${x-44*s}" y="${y+24*s}" width="${16*s}" height="${34*s}" fill="#6a645a"/><rect x="${x+14*s}" y="${y+24*s}" width="${16*s}" height="${34*s}" fill="#6a645a"/>`;
+const SK={hero:["#f6c9a0","#fbe3c6"],kath:["#f2b987","#fbdcb5"],pok:["#a9cdea","#e8f2f8"],chit:["#cfe1a8","#f3f1c8"],lum:["#a7d0ee","#eaf3f8"],nag:["#f5b78a","#fddcb8"],jan:["#bfdcf0","#f5efe2"],login:["#f0b888","#fbdcbc"]};
+function scene(k){let o="",g=SK[k];
+ if(k=="hero")o=mtn(520,110,260,300,"#98a3bd")+mtn(250,200,200,200,"#a8b0c4")+hills(300,"#8a9a4a")+pag(690,300,1.5,5)+pag(560,320,.9,3)+pag(760,330,1,4,"#9a5522")+tree(450,340,1.2)+tree(380,350,1)+hills(350,"#5f8a3e")+tree(620,370,1.4);
+ else if(k=="login")o=mtn(300,120,250,260,"#a39cb4")+mtn(560,190,180,210,"#b5aebd")+hills(290,"#8a9a4a")+pag(70,300,1.3,5)+pag(150,330,.8,3)+tree(240,350,1.3)+hills(340,"#5f8a3e")+`<path d="M0 400V335Q200 350 420 372L560 400Z" fill="#6b6762"/><path d="M110 385l110 12" stroke="#fff" stroke-dasharray="14 12" stroke-width="3"/>`;
+ else if(k=="kath")o=hills(250,"#9bb06a")+pag(230,340,2.1,5)+pag(100,350,1.2,3)+pag(360,350,1,4,"#9a5522")+pag(470,360,.8,3)+`<rect y="350" width="800" height="50" fill="#b78a55"/>`;
+ else if(k=="pok")o=mtn(300,100,260,320,"#8e9bb8")+mtn(560,180,200,230,"#9aa6c0")+`<rect y="270" width="800" height="130" fill="#4f93b8"/><path d="M0 300h800M0 330h800M0 360h800" stroke="#fff6" stroke-width="3"/>`+hills(285,"#5f8a3e")+`<path d="M170 350l60 -12l40 14z" fill="#d17a2a"/>`;
+ else if(k=="chit")o=hills(200,"#7fa84a")+tree(90,300,2.4,"#3f7a35")+tree(690,300,2.2,"#3f7a35")+tree(560,260,1.2)+`<rect y="300" width="800" height="100" fill="#8aa04a"/>`+rhino(400,300,2.3);
+ else if(k=="lum")o=hills(250,"#7fa84a")+`<rect y="280" width="800" height="120" fill="#7fb3d2"/>`+stupa(400,320,2.3)+tree(100,300,1.6)+tree(700,300,1.6);
+ else if(k=="nag")o=mtn(300,140,260,260,"#9aa6c0")+mtn(600,200,200,200,"#a8b0c4")+hills(300,"#6f9a46")+pag(560,350,1.5,4)+tree(160,350,2)+tree(300,360,1.5);
+ else o=hills(280,"#9bb06a")+stupa(540,330,1.6)+`<rect x="80" y="230" width="300" height="130" fill="#f2ece0"/><path d="M60 230h340l-40 -40h-260z" fill="#e6d9c3"/><rect x="120" y="270" width="30" height="90" fill="#c49a6c"/><rect x="190" y="270" width="30" height="90" fill="#c49a6c"/><rect x="260" y="270" width="30" height="90" fill="#c49a6c"/><rect y="358" width="800" height="42" fill="#b78a55"/>`;
+ return `<svg class="art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><rect width="800" height="400" fill="url(#g${k})"/><circle cx="${k=='login'?560:640}" cy="110" r="60" fill="#fff6"/>${o}</svg>`}
+const logoSVG=`<svg width="54" height="38" viewBox="0 0 54 38"><path d="M2 36L20 8l8 12 8-10 16 26z" fill="#a9622a"/><path d="M12 36L26 16l10 20z" fill="#8B5A2B"/><path d="M20 8l-4 7 4-2 3 3z" fill="#fff"/></svg>`;
+const logo=`${logoSVG}<div><b>Travel<i>Nepal</i></b><small>Explore · Travel · Discover</small></div>`;
+["lg1","lg2","lg3"].forEach(i=>$("#"+i).innerHTML=logo);
+$("#lbg").innerHTML=scene("login")+`<div style="position:absolute;left:-1%;bottom:19%;width:62%;max-width:560px"><svg viewBox="0 0 340 130">${bus(4,0,1)}</svg></div>`;
+$("#hb").innerHTML=scene("hero")+$("#hb").innerHTML;
+$("#hb").insertAdjacentHTML("beforeend",`<div style="position:absolute;right:3%;bottom:70px;width:min(46%,420px);opacity:.96"><svg viewBox="0 0 340 130">${bus(4,0,1)}</svg></div>`);
+/* ---------- roles ---------- */
+const RI={manager:'<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6z" fill="currentColor"/>',driver:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M3 12h6M15 12h6M12 15v6" stroke="currentColor" stroke-width="2"/>',passenger:'<circle cx="9" cy="8" r="3.5" fill="currentColor"/><circle cx="17" cy="9" r="3" fill="currentColor"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6zM16 14c4 0 6 2 6 6h-5" fill="currentColor"/>'};
+function paintRoles(){$("#roles").innerHTML=["manager","driver","passenger"].map(r=>`<button type="button" class="role ${r==role?"on":""}" data-r="${r}"><svg viewBox="0 0 24 24">${RI[r]}</svg>${r[0].toUpperCase()+r.slice(1)}</button>`).join("")}
+paintRoles();$("#roles").onclick=e=>{const b=e.target.closest(".role");if(b){role=b.dataset.r;paintRoles();if(role!="passenger"&&reg)setReg(false)}};
+$("#eye").onclick=()=>{const p=$("#pw");p.type=p.type=="password"?"text":"password"};
+function setReg(v){reg=v;$("#nmw").classList.toggle("hide",!v);$("#go").textContent=v?"Create account →":"Login →";$("#reg").textContent=v?"Already registered? Login":"New user? Register here";$("#sub").textContent=v?"Create your passenger account":"Please login to continue";$("#err").textContent="";if(v){role="passenger";paintRoles()}}
+$("#reg").onclick=()=>setReg(!reg);
+$("#fp").onclick=()=>{$("#err").style.color="#603813";$("#err").textContent=/\S+@\S+\.\S+/.test($("#em").value)?"A reset link has been sent to "+$("#em").value+".":"Enter your email above, then select Forgot password."};
+/* demo auth: accounts kept in this browser */
+const accts=()=>{try{return JSON.parse(ST.get("tn_accts")||"[]")}catch(e){return[]}};
+$("#lf").onsubmit=e=>{e.preventDefault();const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value,er=$("#err");er.style.color="#a3321f";
+ if(!/\S+@\S+\.\S+/.test(em)&&!/^[a-z0-9_.]{3,}$/.test(em))return er.textContent="Enter a valid email address or username.";
+ if(pw.length<6)return er.textContent="Password must be at least 6 characters.";
+ const list=accts();
+ if(reg){const n=$("#nm").value.trim();if(n.length<2)return er.textContent="Enter your full name.";if(list.some(a=>a.em==em))return er.textContent="This email is already registered. Please login.";list.push({em,pw:btoa(pw),n,r:"passenger"});ST.set("tn_accts",JSON.stringify(list));user={n,r:"passenger",em}}
+ else{const a=list.find(a=>a.em==em);
+  if(a){if(a.pw!=btoa(pw))return er.textContent="Incorrect password.";if(a.r!=role)return er.textContent="This account is registered as a "+a.r+". Select the correct role.";user={n:a.n,r:a.r,em}}
+  else{user={n:em.split("@")[0].replace(/^./,c=>c.toUpperCase()),r:role,em}}}
+ ST.set("tn_user",JSON.stringify(user));location.hash=user.r=="passenger"?"#home":"#staff";route()};
+/* ---------- home ---------- */
+$("#from").innerHTML=CITY.map(c=>`<option>${c}</option>`).join("");$("#to").innerHTML=CITY.map((c,i)=>`<option ${i==1?"selected":""}>${c}</option>`).join("");
+$("#pn").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} Passenger${n>1?"s":""}</option>`).join("");
+const t=new Date();t.setDate(t.getDate()+1);$("#dt").min=new Date().toISOString().slice(0,10);$("#dt").value=t.toISOString().slice(0,10);
+const pin='<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg>';
+$("#dest").innerHTML=CITY.map((c,i)=>`<button class="d" data-c="${c}" aria-label="Select ${c}">${scene(["kath","pok","chit","lum","nag","jan"][i])}<span>${pin}${c}</span></button>`).join("");
+$("#dest").onclick=e=>{const b=e.target.closest(".d");if(!b)return;document.querySelectorAll(".d").forEach(x=>x.classList.remove("on"));b.classList.add("on");const c=b.dataset.c;if($("#from").value==c)$("#from").value=CITY[(CITY.indexOf(c)+1)%6];$("#to").value=c;toast(c+" set as your destination");$("#book").scrollIntoView({behavior:"smooth",block:"center"})};
+const SI=[["M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M8 12l3 3 5-6","Safe and Secure Bookings"],["M13 2L4 14h7l-1 8 9-12h-7z","Instant Booking Confirmation"],["M4 14v-2a8 8 0 0116 0v2M3 14h4v6H3zM17 14h4v6h-4z","24/7 Customer Support"],["M4 3h16v15H4zM4 11h16M8 21v-3M16 21v-3","Wide Range of Buses"]];
+$("#sg").innerHTML=SI.map(s=>`<div class="sv"><svg viewBox="0 0 24 24"><path d="${s[0]}"/></svg>${s[1]}</div>`).join("");
+function toast(m){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+document.querySelectorAll("[data-t]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();toast(a.dataset.t)}));
+$("#bell").onclick=()=>toast("2 updates: your seats are held for 15 minutes · Kathmandu–Pokhara has a 10% weekend fare.");
+$("#bg").onclick=()=>$("#lk").classList.toggle("open");$("#lk").onclick=()=>$("#lk").classList.remove("open");
+$("#cta").onclick=()=>$("#book").scrollIntoView({behavior:"smooth",block:"center"});
+$("#out").onclick=()=>{user=null;ST.del("tn_user");location.hash="#login";route()};
+/* trips: deterministic from route + date */
+const FARE={"Kathmandu-Pokhara":1200,"Kathmandu-Chitwan":900,"Kathmandu-Lumbini":1900,"Kathmandu-Nagarkot":450,"Kathmandu-Janakpur":1500,"Pokhara-Chitwan":800,"Pokhara-Lumbini":1100,"Chitwan-Lumbini":850,"Chitwan-Janakpur":1100,"Lumbini-Janakpur":1700,"Nagarkot-Pokhara":1400,"Chitwan-Nagarkot":1000,"Lumbini-Nagarkot":2100,"Janakpur-Nagarkot":1300,"Janakpur-Pokhara":1900};
+const fare=(a,b)=>FARE[a+"-"+b]||FARE[b+"-"+a]||1000;
+const TYPES=[["Deluxe AC",1],["Super Deluxe",1.25],["Tourist Sleeper",1.5],["Mini Coach",.85]],TIMES=["06:00","08:30","11:00","14:30","19:00"];
+let cur=null;
+const taken=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%9973;const s=new Set();for(let i=0;i<14;i++){h=(h*131+7)%9973;s.add(1+h%36)}return s};
+$("#book").onsubmit=e=>{e.preventDefault();const f=$("#from").value,to=$("#to").value,d=$("#dt").value,n=+$("#pn").value;
+ if(f==to)return toast("Choose a different destination from your starting point.");if(!d)return toast("Select a journey date.");
+ const base=fare(f,to);cur={f,to,d,n};
+ $("#results").innerHTML=`<div class="panel"><h3>${f} → ${to} · ${new Date(d).toDateString()} · ${n} passenger${n>1?"s":""}</h3>`+TYPES.map((ty,i)=>{const id=`${f}${to}${d}${i}`,free=36-taken(id).size,p=Math.round(base*ty[1]/50)*50;
+  return `<div class="bus"><div><b>${ty[0]} · TN-${100+i*7+base%90}</b><br><small>Departs ${TIMES[(i+base)%5]} · ${Math.max(3,Math.round(base/170))} h ${i*10} min · ${free} seats free</small></div><div class="pr">NPR ${p}<br><small style="font-weight:400;color:var(--tx)">per seat</small></div><button class="btn" data-i="${i}" data-p="${p}">Select seats</button></div>`}).join("")+`</div>`;
+ $("#results").scrollIntoView({behavior:"smooth"})};
+$("#results").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;openSeats(+b.dataset.i,+b.dataset.p)};
+function openSeats(i,p){const id=`${cur.f}${cur.to}${cur.d}${i}`,tk=taken(id),sel=new Set(),m=document.createElement("div");m.className="mod";
+ let g="";for(let s=1;s<=36;s++){g+=`<button type="button" class="st ${tk.has(s)?"x":""}" data-s="${s}" ${tk.has(s)?"disabled":""}>${s}</button>`;if(s%4==0)g+=`<span></span><span></span>`}
+ m.innerHTML=`<div class="mb"><h3 style="margin:0">${TYPES[i][0]} · ${cur.f} → ${cur.to}</h3><small>Select ${cur.n} seat${cur.n>1?"s":""} · grey seats are taken</small><div class="seats" style="grid-template-columns:repeat(4,44px) 14px;">${g.replace(/<span><\/span><span><\/span>/g,"<span></span>")}</div><div id="ps"></div><p id="tot"><b>Total: NPR 0</b></p><button class="btn" id="cf" style="width:100%">Continue to payment →</button><button class="lo" id="cx" style="width:100%;margin-top:8px;padding:10px">Cancel</button></div>`;
+ document.body.appendChild(m);const upd=()=>{$("#ps").innerHTML=[...sel].map(s=>`<input class="t" data-n="${s}" placeholder="Passenger name for seat ${s}" value="${s==[...sel][0]?user.n:""}">`).join("");$("#tot").innerHTML=`<b>Total: NPR ${sel.size*p}</b>`};
+ m.onclick=e=>{const b=e.target.closest(".st");if(e.target==m||e.target.id=="cx")return m.remove();if(!b||b.disabled)return;const s=+b.dataset.s;if(sel.has(s)){sel.delete(s);b.classList.remove("s")}else{if(sel.size>=cur.n)return toast("You can select "+cur.n+" seat"+(cur.n>1?"s":"")+" for this search.");sel.add(s);b.classList.add("s")}upd()};
+ m.querySelector("#cf").onclick=()=>{if(sel.size!=cur.n)return toast("Select "+cur.n+" seat"+(cur.n>1?"s":"")+" to continue.");const names=[...m.querySelectorAll(".t")].map(x=>x.value.trim());if(names.some(x=>!x))return toast("Enter a name for every passenger.");
+  m.remove();startPay({...cur,bus:TYPES[i][0],seats:[...sel].sort((a,b)=>a-b),names,total:sel.size*p,st:"Confirmed"})}}
+function showBk(){$("#mybk").innerHTML=`<div class="panel" id="bookings"><h3>My Bookings</h3>`+(bookings.length?bookings.map((b,i)=>`<div class="bus"><div><b>${b.id} · ${b.f} → ${b.to}</b><br><small>${new Date(b.d).toDateString()} · ${b.bus} · Seats ${b.seats.join(", ")} · ${b.names.join(", ")}</small><br><small>${b.st} · NPR ${b.total}</small></div><div><button class="btn" data-k="${i}" style="padding:8px 16px">Track bus</button> ${b.st=="Confirmed"?`<button class="lo" data-c="${i}">Cancel</button>`:""}</div></div>`).join(""):`<p>No bookings yet. Search a route above to reserve your first seat.</p>`)+`</div>`}
+$("#mybk").onclick=e=>{const k=e.target.closest("[data-k]"),c=e.target.closest("[data-c]");if(k){const b=bookings[+k.dataset.k];toast(`${b.bus} is on schedule near ${CITY[(CITY.indexOf(b.f)+2)%6]} · ETA on time`)}if(c){bookings[+c.dataset.c].st="Cancelled · refund 80% per policy";ST.set("tn_bk_"+user.em,JSON.stringify(bookings));showBk()}};
+document.querySelectorAll('a[href="#bookings"],a[href="#track"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showBk();$("#mybk").scrollIntoView({behavior:"smooth"})}));
+document.querySelectorAll('a[href="#book"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#book").scrollIntoView({behavior:"smooth",block:"center"})}));
+/* ---------- payment page ---------- */
+let pend=null,pm="upi";
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const luhn=n=>{let s=0;for(let i=0;i<n.length;i++){let x=+n[n.length-1-i];if(i%2){x*=2;if(x>9)x-=9}s+=x}return n.length>=13&&s%10==0};
+function qr(s){let h=7;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;let o="";for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const a=x%14,b=y%14;on=a==0||a==6||b==0||b==6||(a>1&&a<5&&b>1&&b<5)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}if(on)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return`<svg viewBox="0 0 21 21" width="150" height="150" fill="#302218" style="background:#fff;padding:8px;border-radius:10px" role="img" aria-label="Payment QR code">${o}</svg>`}
+function startPay(b){b.fee=30;pend=b;location.hash="#payment";route()}
+function showPay(){const b=pend,tot=b.total+b.fee,inr=Math.round(tot*.625),P=$("#pay");pm="upi";$("#home").classList.add("hide");$("#login").classList.add("hide");P.classList.remove("hide");scrollTo(0,0);
+ P.innerHTML=`<div class="pw"><div class="top2"><div class="logo">${logo}</div><button class="lo" id="pback">← Back to booking</button></div><div class="pg"><div class="pc"><h3 style="margin:0">Choose how to pay</h3><small>Secure checkout · test mode, no real money is charged</small><div class="tabs"><button type="button" class="tb on" data-m="upi">UPI</button><button type="button" class="tb" data-m="card">Credit / Debit card</button></div><form id="pf" novalidate><div id="pu"><div class="apps">${["Google Pay","PhonePe","Paytm","BHIM"].map(a=>`<button type="button" data-a="${a}">${a}</button>`).join("")}</div><label for="upi">UPI ID</label><input class="pf-in" id="upi" placeholder="name@okhdfcbank" autocomplete="off"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${qr("TN"+tot+b.f+b.to)}<small style="max-width:220px">Or scan this code with any UPI app and approve ₹${inr}.</small></div></div><div id="pcd" class="hide"><label for="cn">Card number</label><input class="pf-in" id="cn" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number"><div id="br" style="font-size:.8rem;margin:-8px 0 8px;min-height:1em"></div><label for="cname">Name on card</label><input class="pf-in" id="cname" autocomplete="cc-name"><div class="g2"><div><label for="ce">Expiry (MM/YY)</label><input class="pf-in" id="ce" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp"></div><div><label for="cc">CVV</label><input class="pf-in" id="cc" type="password" maxlength="4" inputmode="numeric" autocomplete="cc-csc"></div></div><small>Test card: 4242 4242 4242 4242, any future date, any CVV.</small></div><p class="err" id="perr" role="alert" style="margin-top:10px"></p><button class="btn" id="pb" style="width:100%;height:50px">Pay NPR ${tot}</button></form></div><div class="pc"><h3 style="margin:0 0 10px">Order summary</h3><div class="ln"><span>Route</span><b>${b.f} → ${b.to}</b></div><div class="ln"><span>Date</span><b>${new Date(b.d).toDateString()}</b></div><div class="ln"><span>Bus</span><b>${b.bus}</b></div><div class="ln"><span>Seats</span><b>${b.seats.join(", ")}</b></div><div class="ln"><span>Passengers</span><b>${E(b.names.join(", "))}</b></div><div class="ln"><span>Fare</span><span>NPR ${b.total}</span></div><div class="ln"><span>Convenience fee</span><span>NPR ${b.fee}</span></div><div class="ln t"><span>Total</span><span>NPR ${tot}</span></div><small>About ₹${inr} for UPI and card payments in INR.</small></div></div></div>`;
+ P.querySelectorAll(".tb").forEach(t=>t.onclick=()=>{pm=t.dataset.m;P.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x==t));$("#pu").classList.toggle("hide",pm!="upi");$("#pcd").classList.toggle("hide",pm!="card");$("#perr").textContent=""});
+ P.querySelectorAll("[data-a]").forEach(a=>a.onclick=()=>{const s={"Google Pay":"okaxis","PhonePe":"ybl","Paytm":"paytm","BHIM":"upi"}[a.dataset.a];$("#upi").value=($("#upi").value.split("@")[0]||user.em.split("@")[0])+"@"+s});
+ $("#cn").oninput=e=>{const d=e.target.value.replace(/\D/g,"").slice(0,16);e.target.value=d.replace(/(.{4})/g,"$1 ").trim();$("#br").textContent={4:"Visa",5:"Mastercard",6:"RuPay",3:"American Express"}[d[0]]||""};
+ $("#ce").oninput=e=>{const d=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=d.length>2?d.slice(0,2)+"/"+d.slice(2):d};
+ $("#pback").onclick=()=>{pend=null;location.hash="#home";route()};
+ $("#pf").onsubmit=e=>{e.preventDefault();const er=$("#perr");er.textContent="";let how;
+  if(pm=="upi"){const v=$("#upi").value.trim();if(!/^[\w.\-]{2,}@[a-z]{2,}$/i.test(v))return er.textContent="Enter a valid UPI ID, for example name@okhdfcbank.";how="UPI · "+v}
+  else{const n=$("#cn").value.replace(/\s/g,""),ex=$("#ce").value,mm=ex.match(/^(0[1-9]|1[0-2])\/(\d\d)$/),now=new Date();
+   if(!luhn(n))return er.textContent="Card number is not valid. Check the digits and try again.";
+   if($("#cname").value.trim().length<2)return er.textContent="Enter the name printed on the card.";
+   if(!mm||2000+ +mm[2]<now.getFullYear()||(2000+ +mm[2]==now.getFullYear()&&+mm[1]<now.getMonth()+1))return er.textContent="Enter a card expiry date that has not passed.";
+   if(!/^\d{3,4}$/.test($("#cc").value))return er.textContent="Enter the 3 or 4 digit CVV.";
+   how=($("#br").textContent||"Card")+" ending "+n.slice(-4);if(n=="4000000000000002"){$("#pb").disabled=true;$("#pb").textContent="Authorising card…";return setTimeout(()=>{$("#pb").disabled=false;$("#pb").textContent="Pay NPR "+tot;er.textContent="Your bank declined this card. Try another card or pay with UPI."},1600)}}
+  $("#pb").disabled=true;$("#pb").textContent=pm=="upi"?"Waiting for approval in your UPI app…":"Authorising card…";
+  setTimeout(()=>{b.id="TN"+Math.floor(100000+Math.random()*899999);b.txn=(pm=="upi"?"UPI":"CRD")+Date.now().toString().slice(-9);b.method=how;b.total=tot;bookings.unshift(b);ST.set("tn_bk_"+user.em,JSON.stringify(bookings));pend=null;$("#results").innerHTML="";
+   P.innerHTML=`<div class="pw"><div class="top2"><div class="logo">${logo}</div></div><div class="pc" style="text-align:center"><div style="font-size:2.6rem">✅</div><h2 style="margin:4px 0">Payment successful</h2><p>Transaction ${b.txn} · NPR ${tot} paid with ${E(how)}</p><div class="tk" style="justify-content:center;text-align:left">${qr(b.id)}<div><b style="font-size:1.2rem">${b.id}</b><br>${b.f} → ${b.to}<br>${new Date(b.d).toDateString()} · ${b.bus}<br>Seats ${b.seats.join(", ")}<br>${E(b.names.join(", "))}<br><b>Confirmed</b></div></div><p style="margin-top:18px"><button class="btn" id="pv">View my bookings</button></p></div></div>`;
+   $("#pv").onclick=()=>{location.hash="#home";route();showBk();$("#mybk").scrollIntoView()}},pm=="upi"?2600:1800)}}
+/* ---------- router ---------- */
+function route(){const h=location.hash;let u=null;if(!user){try{u=JSON.parse(ST.get("tn_user")||"null")}catch(e){}user=u}
+ const home=$("#home"),lg=$("#login");
+ if(!user||!["#home","#staff"].includes(h)&&!user){lg.classList.remove("hide");home.classList.add("hide");$("#pay").classList.add("hide");if(h!="#login")history.replaceState(null,"","#login");return}
+ if(user.r!="passenger"){lg.classList.add("hide");home.classList.add("hide");document.body.insertAdjacentHTML("beforeend",`<div class="mod" id="stf"><div class="mb" style="text-align:center"><h3>${user.r[0].toUpperCase()+user.r.slice(1)} dashboard</h3><p>Signed in as ${user.n}. The ${user.r} dashboard is the next module; the passenger site is not available to this role.</p><button class="btn" onclick="document.getElementById('stf').remove();user=null;ST.del('tn_user');location.hash='#login';route()">Logout</button></div></div>`);return}
+ if(h=="#payment"){if(pend){showPay();return}history.replaceState(null,"","#home")}else if(h!="#home"&&h!="#login"&&h!="")return;
+ if(h!="#home")history.replaceState(null,"","#home");
+ lg.classList.add("hide");home.classList.remove("hide");$("#pay").classList.add("hide");$("#hi").textContent="Hello, "+user.n;$("#av").textContent=user.n[0].toUpperCase();
+ try{bookings=JSON.parse(ST.get("tn_bk_"+user.em)||"[]")}catch(e){bookings=[]};if(bookings.length)showBk()}
+addEventListener("hashchange",()=>{if(location.hash=="#login"&&user){/* stay signed in until Logout */location.hash="#home"}route()});
+route();
+</script></body></html>
